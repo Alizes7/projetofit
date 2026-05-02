@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto 70kg · Bescheiben</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0C0B14;
+    --surface:  #13111F;
+    --card:     #1A1830;
+    --card2:    #201E38;
+    --accent:   #7C5CFC;
+    --accent2:  #A78BFA;
+    --accent3:  #C4B5FD;
+    --border:   rgba(124,92,252,0.18);
+    --border2:  rgba(124,92,252,0.35);
+    --text:     #F0EDFF;
+    --muted:    #8B88A8;
+    --muted2:   #6B6888;
+    --green:    #34D399;
+    --amber:    #FCD34D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 860px; margin: 0 auto; }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+  .title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .title span { color: var(--accent2); }
+  .subtitle { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .badge-group { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .badge {
+    background: rgba(124,92,252,0.12);
+    border: 0.5px solid var(--border2);
+    color: var(--accent3);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .stat {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  .stat-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── SECTION HEADER ── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2rem 0 1rem;
+  }
+  .section-icon {
+    width: 32px; height: 32px;
+    background: rgba(124,92,252,0.12);
+    border: 0.5px solid var(--border2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .section-line {
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(90deg, var(--border2), transparent);
+  }
+
+  /* ── MEALS GRID ── */
+  .meals { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+
+  .meal-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    transition: border-color 0.2s;
+  }
+  .meal-card:hover { border-color: var(--border2); }
+
+  .meal-time-badge {
+    display: inline-block;
+    background: rgba(124,92,252,0.12);
+    color: var(--accent3);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .meal-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meal-name .ico { font-size: 16px; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s;
+  }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: rgba(124,92,252,0.06); padding-left: 4px; }
+  .check {
+    width: 16px; height: 16px;
+    border: 1.5px solid rgba(124,92,252,0.35);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .check.done { background: var(--accent); border-color: var(--accent); }
+  .check.done::after {
+    content: '';
+    width: 9px; height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .item-label { font-size: 12px; color: var(--muted); transition: all 0.15s; }
+  .item-label.done { color: var(--muted2); text-decoration: line-through; }
+
+  /* ── FULL-WIDTH CARD ── */
+  .full-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 10px;
+  }
+  .full-card-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .full-card-title .tag {
+    background: rgba(124,92,252,0.12);
+    color: var(--accent3);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+  .items-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1.5rem; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .progress-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .progress-pct { font-size: 13px; font-weight: 600; color: var(--accent2); }
+  .bar-bg { height: 6px; background: rgba(124,92,252,0.12); border-radius: 99px; }
+  .bar-fill {
+    height: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: rgba(124,92,252,0.1);
+    color: var(--accent3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border2);
+  }
+  td {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(124,92,252,0.04); }
+
+  /* ── PROGRESS VISUAL ── */
+  .weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .week-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+  }
+  .week-label { font-size: 11px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .week-dots { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 2px; background: rgba(124,92,252,0.15); }
+  .dot.filled { background: var(--accent); }
+  .week-kg { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: var(--accent2); }
+  .week-kg small { font-size: 10px; color: var(--muted); font-weight: 400; }
+
+  /* ── TIPS ── */
+  .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .tip {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1rem;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .tip strong { color: var(--accent3); font-weight: 500; display: block; margin-bottom: 3px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+  .footer-note { font-size: 11px; color: var(--muted2); }
+
+  /* ── RESET BUTTON ── */
+  .btn-reset {
+    background: rgba(124,92,252,0.1);
+    border: 0.5px solid var(--border2);
+    color: var(--accent2);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 1rem;
+  }
+  .btn-reset:hover { background: rgba(124,92,252,0.18); }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #0C0B14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .btn-reset { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="brand">Bescheiben · Projeto Pessoal</div>
+      <div class="title">Projeto <span>70</span>kg</div>
+      <div class="subtitle">Ganho de massa · 60 dias · ≈ 3.000 kcal/dia</div>
+    </div>
+    <div class="badge-group">
+      <span class="badge">55 kg → 70 kg</span>
+      <span class="badge">60 dias</span>
+      <span class="badge">3.000 kcal/dia</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-val">55</div>
+      <div class="stat-label">Peso inicial (kg)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">70</div>
+      <div class="stat-label">Meta (kg)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">+15</div>
+      <div class="stat-label">Kg a ganhar</div>
+    </div>
+    <div class="stat">
+      <div class="stat-val">60</div>
+      <div class="stat-label">Dias totais</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <span class="progress-label">Progresso do dia</span>
+      <span class="progress-pct" id="pct">0%</span>
+    </div>
+    <div class="bar-bg">
+      <div class="bar-fill" id="bar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- REFEIÇÕES -->
+  <div class="section-head">
+    <div class="section-icon">🍽️</div>
+    <div class="section-title">Refeições do dia</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="meals" id="meals-grid"></div>
+
+  <!-- CHECK FINAL -->
+  <div class="section-head">
+    <div class="section-icon">✅</div>
+    <div class="section-title">Check final</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="full-card">
+    <div class="full-card-title">Check do dia <span class="tag">diário</span></div>
+    <div class="items-row" id="check-final"></div>
+  </div>
+
+  <!-- PREPARO -->
+  <div class="section-head">
+    <div class="section-icon">🔁</div>
+    <div class="section-title">Preparo semanal</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="full-card">
+    <div class="full-card-title">Batch cooking <span class="tag">2–3x por semana</span></div>
+    <div class="items-row" id="check-prep"></div>
+  </div>
+
+  <button class="btn-reset" onclick="resetAll()">↺ Resetar checklist do dia</button>
+
+  <!-- CONTROLE DE PESO -->
+  <div class="section-head" style="margin-top:2rem">
+    <div class="section-icon">📊</div>
+    <div class="section-title">Controle de peso</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="full-card" style="padding:0; overflow:hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>📅 Data</th>
+            <th>⚖️ Peso</th>
+            <th>💬 Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p style="font-size:11px; color:var(--muted); margin-top:-6px; margin-bottom:1.5rem">👉 Pese-se 2–3x por semana, sempre de manhã em jejum</p>
+
+  <!-- PROGRESSO VISUAL -->
+  <div class="section-head">
+    <div class="section-icon">🎯</div>
+    <div class="section-title">Progresso visual</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="weeks">
+    <div class="week-card">
+      <div class="week-label">Semana 1–2</div>
+      <div class="week-dots" id="w1"></div>
+      <div class="week-kg">~56<small> kg</small></div>
+    </div>
+    <div class="week-card">
+      <div class="week-label">Semana 3–4</div>
+      <div class="week-dots" id="w2"></div>
+      <div class="week-kg">~58<small> kg</small></div>
+    </div>
+    <div class="week-card">
+      <div class="week-label">Semana 5–6</div>
+      <div class="week-dots" id="w3"></div>
+      <div class="week-kg">~62<small> kg</small></div>
+    </div>
+    <div class="week-card">
+      <div class="week-label">Semana 7–8</div>
+      <div class="week-dots" id="w4"></div>
+      <div class="week-kg">🏆 70<small> kg</small></div>
+    </div>
+  </div>
+
+  <!-- DICAS -->
+  <div class="section-head">
+    <div class="section-icon">💡</div>
+    <div class="section-title">Dicas rápidas</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="tips">
+    <div class="tip"><strong>Consistência > perfeição</strong>Um dia imperfeito não desfaz uma semana boa. Foque no acumulado.</div>
+    <div class="tip"><strong>Batch cooking</strong>Cozinhe ovos e frango em lote 2–3x por semana. Economiza tempo e dinheiro.</div>
+    <div class="tip"><strong>Substitua, não pule</strong>Se faltar um alimento, troque por algo calórico equivalente. Nunca pule a refeição.</div>
+    <div class="tip"><strong>Descanso é crescimento</strong>Durma bem — a síntese proteica acontece principalmente no sono.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Bescheiben Digital</div>
+    <div class="footer-note">Projeto 70kg · 60 dias · uso pessoal</div>
+  </div>
+
+</div>
+
+<script>
+const meals = [
+  { ico:'☀️', name:'Manhã', time:'07:00', items:['3 fatias de pão','3 ovos cozidos','1 banana','Substituto do leite'] },
+  { ico:'🥤', name:'Lanche', time:'10:00', items:['1 vitamina completa','Banana','Aveia','Amendoim','Açúcar','Líquido (água/leite)'] },
+  { ico:'🍛', name:'Almoço', time:'13:00', items:['Arroz','Frango','1 colher de óleo','Legume (cenoura/repolho)'] },
+  { ico:'🍞', name:'Tarde', time:'16:00', items:['2 fatias de pão','Proteína — ovos','Proteína — sardinha'] },
+  { ico:'🌙', name:'Jantar', time:'19:00', items:['Arroz','Proteína — frango','Proteína — ovos','1 colher de óleo'] },
+  { ico:'🌑', name:'Ceia', time:'22:00', items:['300 ml líquido','Amendoim/pasta'] }
+];
+const finals = ['Bati todas as refeições','Comi ≈ 3.000 kcal','Treinei / descanso ok','Bebi água suficiente'];
+const prep   = ['Cozinhei ovos (10–20 un.)','Preparei frango em lote','Fiz arroz em quantidade','Comprei banana e leite'];
+
+const state = {};
+let totalItems = 0;
+
+function renderItem(txt, k, container) {
+  if (!(k in state)) state[k] = false;
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.onclick = () => { state[k] = !state[k]; el.querySelector('.check').classList.toggle('done', state[k]); el.querySelector('.item-label').classList.toggle('done', state[k]); recalc(); };
+  el.innerHTML = `<div class="check${state[k]?' done':''}"></div><span class="item-label${state[k]?' done':''}">${txt}</span>`;
+  container.appendChild(el);
+  totalItems++;
+}
+
+function buildMeals() {
+  const grid = document.getElementById('meals-grid');
+  meals.forEach((m,i) => {
+    const card = document.createElement('div');
+    card.className = 'meal-card';
+    card.innerHTML = `<div class="meal-time-badge">${m.time}</div><div class="meal-name"><span class="ico">${m.ico}</span>${m.name}</div>`;
+    m.items.forEach((txt,j) => renderItem(txt,`m${i}_${j}`,card));
+    grid.appendChild(card);
+  });
+}
+
+function buildList(items, prefix, containerId) {
+  const wrap = document.getElementById(containerId);
+  items.forEach((txt,j) => renderItem(txt,`${prefix}${j}`,wrap));
+}
+
+function recalc() {
+  const done = Object.values(state).filter(Boolean).length;
+  const pct = totalItems ? Math.round(done/totalItems*100) : 0;
+  document.getElementById('pct').textContent = pct+'%';
+  document.getElementById('bar').style.width = pct+'%';
+}
+
+function resetAll() {
+  Object.keys(state).forEach(k => state[k] = false);
+  document.querySelectorAll('.check').forEach(el => el.classList.remove('done'));
+  document.querySelectorAll('.item-label').forEach(el => el.classList.remove('done'));
+  recalc();
+}
+
+function buildDots(id, filled) {
+  const el = document.getElementById(id);
+  for (let i=0;i<15;i++) { const d=document.createElement('div'); d.className='dot'+(i<filled?' filled':''); el.appendChild(d); }
+}
+
+buildMeals();
+buildList(finals,'f','check-final');
+buildList(prep,'p','check-prep');
+buildDots('w1',0); buildDots('w2',0); buildDots('w3',0); buildDots('w4',0);
+recalc();
+</script>
+</body>
+</html>
